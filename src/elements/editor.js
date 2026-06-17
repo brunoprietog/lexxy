@@ -88,6 +88,10 @@ export class LexicalEditorElement extends HTMLElement {
     this.clipboard = new Clipboard(this)
     this.#disposables.push(this.clipboard)
 
+    this.liveRegion = this.querySelector("lexxy-live-region") ?? createElement("lexxy-live-region")
+    this.append(this.liveRegion)
+    this.#disposables.push(this.liveRegion)
+
     this.adapter = new BrowserAdapter()
 
     const commandDispatcher = CommandDispatcher.configureFor(this)
@@ -220,6 +224,10 @@ export class LexicalEditorElement extends HTMLElement {
 
   acceptsFile(file) {
     return dispatch(this, "lexxy:file-accept", { file }, true)
+  }
+
+  announce(message) {
+    this.liveRegion?.announce(message)
   }
 
   $generateNodesFromDOM(doc, { editor = this.editor } = {}) {
